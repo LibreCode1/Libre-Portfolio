@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Christian Jade A. Libre | Sepak Takraw Athlete & Tech Visionary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== SEPAK TAKRAW ATHLETIC COLOR PALETTE ===== */
+        :root {
+            --court-navy: #0B1C3F;      /* deep court navy */
+            --court-navy-light: #142b55;
+            --gold-energy: #F5B041;      /* volleyball gold */
+            --gold-glow: #F7DC6F;
+            --white-crisp: #FFFFFF;
+            --light-bg: #F4F7FC;
+            --gray-soft: #E9EDF2;
+            --text-dark: #1E2A3A;
+            --shadow-sm: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            --shadow-gold: 0 10px 25px -8px rgba(245, 176, 65, 0.25);
+            --transition-smooth: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* subtle SEPAK TAKRAW court line overlay (dynamic angle) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: repeating-linear-gradient(45deg, rgba(11, 28, 63, 0.02) 0px, rgba(11, 28, 63, 0.02) 2px, transparent 2px, transparent 12px),
+                              repeating-linear-gradient(135deg, rgba(245, 176, 65, 0.02) 0px, rgba(245, 176, 65, 0.02) 1px, transparent 1px, transparent 10px);
+            z-index: -1;
+        }
+
+        /* ===== GLASSMORPHISM NAVBAR (sticky) ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            backdrop-filter: blur(16px);
+            background: rgba(19, 6, 204, 0.8);
+            border-bottom: 1px solid rgba(214, 227, 32, 0.35);
+            box-shadow: 0 5px 20px rgba(208, 227, 37, 0.08);
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--white-crisp) 30%, var(--gold-energy) 90%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--white-crisp);
+            transition: var(--transition-smooth);
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--gold-energy);
+            transition: 0.25s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-energy);
+        }
+
+        /* buttons & CTA */
+        .btn-gold {
+            display: inline-block;
+            background: var(--gold-energy);
+            color: var(--court-navy);
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-gold:hover {
+            background: #cfe731;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -10px rgba(245, 176, 65, 0.5);
+        }
+
+        /* sections */
+        section {
+            padding: 5rem 6%;
+            position: relative;
+            scroll-margin-top: 90px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+            background: linear-gradient(120deg, var(--court-navy), var(--gold-energy));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gold-energy);
+            border-radius: 3px;
+        }
+
+        /* ===== HERO TWO-COLUMN ===== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: 85vh;
+            padding-top: 2rem;
+        }
+
+        .hero-left h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--court-navy), var(--court-navy-light));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-tag {
+            color: var(--gold-energy);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 1rem 0 0.8rem 0;
+        }
+
+        .hero-bio {
+            margin: 1.2rem 0 2rem;
+            color: #000000;
+        }
+
+        .profile-placeholder {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 40% 60% 30% 70% / 55% 40% 60% 45%;
+            border: 3px solid var(--gold-energy);
+            box-shadow: 0 25px 40px -12px rgba(203, 55, 55, 0.2);
+            transition: transform 0.4s ease;
+            background: var(--court-navy);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+        }
+
+        /* about section gallery */
+        .about-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1;
+            font-size: 1.05rem;
+            background: rgba(228, 236, 109, 0.278);
+            padding: 2rem;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--gold-energy);
+        }
+        .gallery-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .gallery-grid img, .gallery-grid video {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+        .gallery-grid video {
+            background: #000;
+        }
+        /* skills grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .skill-card {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+        .skill-badge {
+            display: inline-block;
+            background: var(--court-navy);
+            color: rgb(30, 176, 220);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin: 0.3rem 0.4rem;
+            font-weight: 500;
+        }
+        .soft-skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+        .emoji-icon {
+            font-size: 1.6rem;
+        }
+
+        /* vertical timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 2rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 20px;
+            bottom: 20px;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--gold-energy), var(--court-navy));
+            border-radius: 5px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 26px;
+            height: 26px;
+            background: var(--gold-energy);
+            border-radius: 50%;
+            border: 3px solid var(--white-crisp);
+            box-shadow: 0 0 0 2px var(--court-navy);
+        }
+        .timeline-content {
+            background: rgba(201, 216, 127, 0.444);
+            border-radius: 24px;
+            padding: 1.3rem 1.8rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .timeline-content h3 {
+            color: var(--court-navy);
+            margin-bottom: 0.3rem;
+        }
+        .timeline-date {
+            font-weight: 600;
+            color: var(--gold-energy);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* hobbies gallery grid */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .hobby-card {
+            background: rgb(109, 217, 232);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+            box-shadow: var(--shadow-sm);
+        }
+        .hobby-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+        .hobby-card:hover img {
+            transform: scale(1.02);
+        }
+        .hobby-card h3 {
+            padding: 1.2rem 1rem 0.5rem;
+            font-weight: 700;
+        }
+        .hobby-card p {
+            padding: 0 1rem 1.3rem;
+            color: #4a5568;
+        }
+        .featured-volleyball {
+            transform: scale(1.02);
+            border: 2px solid var(--gold-energy);
+        }
+        /* contact & footer */
+        .contact-info {
+            background: var(--court-navy);
+            color: rgb(113, 193, 229);
+            border-radius: 48px;
+            padding: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+        .contact-details p {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .fb-btn {
+            background: #0e52a9;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+        .fb-btn:hover {
+            background: #0e68cf;
+            transform: translateY(-2px);
+        }
+        footer {
+            text-align: center;
+            padding: 1.8rem;
+            background: rgb(213, 232, 12);
+            color: #cedb12;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--gray-soft);
+        }
+
+        /* ============================================
+           SCROLL-DRIVEN ANIMATIONS (BIDIRECTIONAL)
+           elements fade & slide UP when scrolling down,
+           and gracefully fade/slide DOWN when scrolling up.
+        ============================================ */
+        @keyframes slideUpFade {
+            0% {
+                opacity: 0;
+                transform: translateY(45px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Apply to ALL major content blocks — scroll-triggered, reverses on scroll up */
+        .hero-left,
+        .profile-placeholder,
+        .about-text,
+        .gallery-grid,
+        .skill-card,
+        .timeline-item,
+        .hobby-card,
+        .contact-info,
+        .section-title {
+            animation: slideUpFade linear;
+            animation-timeline: view();
+            animation-range: entry 0% entry 40%;
+            /* no animation-fill-mode = automatically reverts when scrolling out */
+        }
+
+        /* finer tuning for specific cards to feel smooth */
+        .timeline-item {
+            animation-range: entry 0% entry 45%;
+        }
+        .hobby-card {
+            animation-range: entry 0% entry 38%;
+        }
+
+        /* For browsers that don't support animation-timeline, ensure content visible by default */
+        @supports not (animation-timeline: view()) {
+            .hero-left, .profile-placeholder, .about-text, .gallery-grid,
+            .skill-card, .timeline-item, .hobby-card, .contact-info, .section-title {
+                opacity: 1;
+                transform: translateY(0);
+                animation: none;
+            }
+        }
+
+        /* additional Sepak Takraw dynamic angle: contact hover + athletic edge */
+        .hobby-card, .skill-card, .timeline-content, .about-text {
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+        }
+        .hobby-card:hover, .skill-card:hover, .timeline-content:hover, .about-text:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px -15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* responsiveness */
+        @media (max-width: 950px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-left .btn-gold {
+                margin-bottom: 1rem;
+            }
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem 5%;
+            }
+            .nav-links {
+                gap: 1.3rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .timeline {
+                padding-left: 1rem;
+            }
+        }
+        @media (max-width: 650px) {
+            .about-wrapper {
+                flex-direction: column;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-left h1 {
+                font-size: 2.3rem;
+            }
+        }
+
+        /* glassmorphism gold accent on scroll */
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-energy), transparent);
+            opacity: 0.25;
+        }
+        video {
+            width: 100%;
+            border-radius: 20px;
+            background: #000;
+        }
+        .badge-icon {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Tatskie | Christian Jade Libre</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="home">
+            <div class="hero">
+                <div class="hero-left">
+                    <h1>Hi, I'm Christian Jade Libre</h1>
+                    <div class="hero-tag">⚡ 1st Year IT Student | Tech Enthusiast | Athlete</div>
+                    <p class="hero-bio">Motivated and responsible person who enjoys exploring new technologies and developing innovative solutions. </p>
+                    <a href="#skills" class="btn-gold">View My Work →</a>
+                </div>
+                <div class="profile-placeholder">
+                    <img src="libre.jpg" alt="Christian Jade Libre" class="profile-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & PERSONALITY + MEDIA GALLERY -->
+        <section id="about">
+            <h2 class="section-title">About & Personality</h2>
+            <div class="about-wrapper">
+                <div class="about-text">
+                    <p><strong>"Beyond academics, I enjoy activities that help me grow both personally and socially. I actively participate in sports, which strengthen my teamwork, discipline, and leadership skills. I also enjoy exploring technology, playing strategy-based games, and learning new digital skills. These interests help me stay motivated, adaptable, and committed to continuous self improvement.."</strong></p>
+                    <p style="margin-top: 1rem;">Driven by innovation and inspired by competition, I apply the discipline of an athlete and the creativity of a tech enthusiast to achieve my goals.</p>
+                </div>
+                <div class="gallery-grid">
+                    <!-- Sepak Takraw action & gaming placeholders -->
+                    <img src="Sepak Takraw.jpg" alt="Sepak Takraw spike action" loading="lazy">
+                    <img src="Basketball.jpg" alt="Basketball motion" loading="lazy">
+                    <img src="Coding.jpg">
+                    <img src="Gaming.jpg" alt="Gaming setup" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- SUMMARY OF QUALIFICATIONS (TWO COLUMN CARDS) -->
+        <section id="skills">
+            <h2 class="section-title">⚙️ Qualifications & Skills</h2>
+            <div class="skills-container">
+                <div class="skill-card">
+                    <h3 style="color: var(--court-navy); margin-bottom: 1rem;">IT & Technical Skills</h3>
+                    <div>
+                        <span class="skill-badge">Aspiring IT professional</span>
+                        <span class="skill-badge">Passionate about information technology</span>
+                        <span class="skill-badge">Software Installation (Drivers, Office)</span>
+                        <span class="skill-badge">Music & Video Editing</span>
+                        <span class="skill-badge">Basic Web Dev (HTML/CSS)</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3 style="color: var(--court-navy); margin-bottom: 1rem;">🧠 Personal & Soft Skills</h3>
+                    <div class="soft-skill-item"><span class="emoji-icon">></span> Communication Skills</div>
+                    <div class="soft-skill-item"><span class="emoji-icon">></span> Passionate</div>
+                    <div class="soft-skill-item"><span class="emoji-icon">></span> Positive Thinker</div>
+                    <div class="soft-skill-item"><span class="emoji-icon">></span> Time Management</div>
+                    <div class="soft-skill-item"><span class="emoji-icon">></span> Willingness to Learn</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATIONAL ATTAINMENT: VERTICAL TIMELINE -->
+        <section id="education">
+            <h2 class="section-title">🎓 Education Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025 – PRESENT</div>
+                        <h3>Bachelor of Science in Information Technology</h3>
+                        <p>Agusan del Sur State University (P-1 San Teodoro Bunawan, Agusan Del Sur)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2017 – 2023</div>
+                        <h3>Secondary Education</h3>
+                        <p>Assumption Academy Of Monkayo Inc.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2011 – 2017</div>
+                        <h3>Elementary</h3>
+                        <p>Monkayo Central Elementary School</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOBBIES & MEDIA GALLERY (Sepak Takraw MAIN) -->
+        <section id="hobbies">
+            <h2 class="section-title">Hobbies & Action Gallery</h2>
+            <div class="hobbies-grid">
+                <div class="hobby-card featured-Sepak Takraw">
+                    <img src="Sepak takraw.jpg" alt="Sepak Takraw match action" loading="lazy">
+                    <h3>Sepak Takraw (Main)</h3>
+                    <p>Teamwork, reflexes & leadership – the court fuels my drive.</p>
+                </div>
+                <div class="hobby-card">
+                    <img src="Basketball.jpg" alt="Basketball action" loading="lazy">
+                    <h3>Basketball</h3>
+                    <p>Quick, focused, and powered by a winning mindset.</p>
+                </div>
+                <div class="hobby-card">
+                    <img src="Gaming.jpg" alt="Gaming setup" loading="lazy">
+                    <h3>Video Games</h3>
+                    <p>Fast-paced, focused, and fueled by a competitive mindset.</p>
+                </div>
+            </div>
+            <div style="margin-top: 2rem; background: linear-gradient(115deg, #ffffff, #f8f3e7); border-radius: 40px; padding: 1rem 2rem; text-align: center;">
+                <p style="font-weight: 500;">More action: Sepak Takraw rallies, basketball Hoop, and Gaming session — balancing school and sport.</p>
+            </div>
+        </section>
+
+        <!-- CONTACT & FOOTER SECTION -->
+        <section id="contact">
+            <div class="contact-info">
+                <div class="contact-details">
+                    <p><strong>Age:</strong> 19 years old</p>
+                    <p><strong>Address:</strong>Purok 13, Poblacion Monkayo Davao De Oro</p>
+                    <p><strong>Contact:</strong> Christian Jade Libre@example.com (demo)</p>
+                </div>
+                <div>
+                    <a href="https://www.facebook.com/ChristianKT18
+" target="_blank" class="fb-btn">
+                         Contact me on Facebook
+                    </a>
+                    
+                </div>
+            </div>
+        </section>
+        
+    </main>
+</body>
+</html>
